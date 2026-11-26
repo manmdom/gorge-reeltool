@@ -1,0 +1,6 @@
+edge-tts>=6.1.0
+numpy>=1.26
+scipy>=1.11
+Pillow>=10.0
+# Optional, offline word timing only (not used on Render free):
+# faster-whisper>=1.0
