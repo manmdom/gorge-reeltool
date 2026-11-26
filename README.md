@@ -8,6 +8,7 @@
 2. **توقيت الكلمات**: حدث `WordBoundary` من edge-tts يُكتب إلى `build/tts/words.json`، ثم يحوّله `src/pipeline.ts` إلى كابشن يُبرز الكلمة المنطوقة.
 3. **الموسيقى والمؤثرات**: `scripts/audio_studio.py` يولّد BGM حسب المزاج مع SFX وريفيرب وستيريو. يستدعيه `ffmpeg-assemble/scripts/assemble.py` عند `BGM=auto`، مع بقاء `make_bgm.py` كـ fallback.
 4. **قواعد البحث والسيناريو**: أُضيفت إلى `docs/skills.md` وبرومت `docs/prompts/faceless-video-studio.md`.
+5. **مصادر الوسائط**: وحدة `src/media_sources/` تبحث في Pixabay ثم Pexels للصور/الفيديو، وFreesound للمؤثرات CC0 فقط، ثم المجلدات المحلية، ثم البديل البرمجي. تُستدعى عبر `scripts/fetch_media.py` أثناء مرحلة `assets` وتُحفظ بياناتها في `media_manifest.json` دون لمس النص العربي أو التوقيتات.
 
 ## ما بقي مرجعاً فقط
 

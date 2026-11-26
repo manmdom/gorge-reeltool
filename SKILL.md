@@ -14,6 +14,7 @@ description: إطار إنتاج فيديوهات عمودية عربية: بح�
 | توقيت الكلمات | `sync.py` + `WordBoundary` من edge-tts | توقيت الكلمات من edge-tts يُستخدم لإبراز الكلمة أثناء النطق |
 | موسيقى ومؤثرات | `audio_studio.py`: 15+ مؤثر، BGM حسب المزاج، ريفيرب وستيريو | مُدمج في `assemble.py` عند `BGM=auto` |
 | حركة الخطوط | Cairo + `kinetic typography` + 16 انتقال | مُطبّق عبر ASS/libass (متوافق مع Render free)؛ قالب HTML للرجوع فقط |
+| مصادر الوسائط | Pixabay + Pexels + Freesound (CC0) + مجلدات محلية | `src/media_sources/` + `scripts/fetch_media.py` في مرحلة `assets`؛ بلا مفاتيح يعمل بالبديل البرمجي |
 
 ## قواعد المحتوى (من `SKILL.md` الأصلي)
 
@@ -27,8 +28,15 @@ description: إطار إنتاج فيديوهات عمودية عربية: بح�
 
 الخطة المجانية توفّر 512 MiB فقط؛ Chromium + Playwright يتجاوزانها. لذلك نحتفظ بـ `scene_template.html` و`references/` كمرجع بصري، ونُنتج الفيديو النهائي بـ FFmpeg + libass، وهو مدعوم على الخطة المجانية.
 
+## مصادر الوسائط (ترقية جديدة)
+
+تُضاف في مرحلة `assets` بعد اعتماد الستوري بورد: استعلامات إنجليزية منفصلة عن النص العربي، Pixabay ثم Pexels للصور/الفيديو، Freesound بترخيص CC0 فقط، ثم مجلدات `assets/stock/*`، ثم الخلفيات والمؤثرات البرمجية. النتائج تُحفظ في `media_manifest.json` كبيانات وصفية فقط؛ لا تُغيّر النصوص ولا التوقيتات. التفاصيل في `SKILLS.md`، والإعدادات في `.env.example`.
+
 ## الملفات
 
+- `scripts/fetch_media.py` — واجهة CLI لاكتشاف الأصول؛ يكتب `media_manifest.json` دون تعديل المشاهد.
+- `src/media_sources/` — موصلات Pixabay وPexels وFreesound والبديل المحلي مع بوابة CC0.
+- `tests/test_media_sources.py` — اختبارات دون اتصال: `python3 -m unittest discover -s tests`.
 - `scripts/tts_edge.py` — نفس مولّد الصوت المستخدم فعلياً، مع حفظ `words.json`.
 - `scripts/audio_studio.py` — BGM/MFX برمجي مُصلّح من النص المُستخرج من PDF.
 - `scripts/sync.py` — مرجع توقيت الكلمات عبر Whisper؛ التوقيت الفعلي يأتي من edge-tts.
